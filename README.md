@@ -63,7 +63,7 @@ If the build succeeds the files will be in the dist directory.
 2. Determine the new version's number. Use `git tag` to see the list of past tagged versions. The version number should increase by one from the prior version's number. It should always be a v followed by a single number (no semantic versioning). Examples: `v5` or `v23` 
 3. Bump the VERSION variable in consts.py, so that the update checker works. Commit the version change.
 4. Tag the commit as a release. Use `git tag v[VERSION]`.
-5. Push the commit and the tag to the remote repository. Use `git push origin main --tags`.
+5. Push the commit and the tag to the remote repository. Use `git push origin main --tags`. Without `origin main`, the main branch will not be updated remotely.
 6. Run `build.bat` to build the release. Don't skip this step! build.bat will clear the dist directory so that no runtime files are included in the release.
 7. Zip the contents of the `dist/pslf-psse-disambiguator` directory to create the release package. The name of the zip file should be `pslf-psse-disambiguator-v[VERSION]`. It's best to use windows "Send to -> zip (Compressed Folder) on windows, since 7-zip's variable compression can cause the file to be unopenable with default windows unzipping utilities.
 8. On Github, create a new release using the tag you just pushed. Upload the zip file created in the previous step as the release asset. Fill in the release notes as appropriate and publish the release.
